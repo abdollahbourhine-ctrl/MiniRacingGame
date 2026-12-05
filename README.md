@@ -1,4 +1,12 @@
 # Mini Racing Game — J3 · Point d'étape
+
+![Follow camera](docs/follow-cam.png)
+
+| Top view | Free camera |
+|---|---|
+| ![Top view](docs/top-view.png) | ![Free cam](docs/free-cam.png) |
+
+> **Branches** — `main`: original grey prototype (J3). `colors`: same game with a flat-colour palette (red car, asphalt, red/white kerbs, orange cones, sky, grass). Same code, same controls.
 Abdallah Bourhine · Salma Salahi · Brahim Flaiki
 
 Playable prototype on the grey scene (no textures, no lighting yet).
@@ -6,10 +14,13 @@ OpenGL 3.3 core, C++17, GLFW + GLM (in `external/`).
 
 ## Build & run
 Visual Studio: open the folder, x64-Debug (or Release), startup item `racing.exe`, F5.
-Command line:
+Command line (Windows / Linux / macOS, needs CMake >= 3.16 and a C++17 compiler; on Linux install `libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev`):
 
     cmake -B build
     cmake --build build --config Release
+    ./build/racing            # Windows: build\Release\racing.exe
+
+No submodules: GLFW and GLM are vendored in `external/`, so a plain `git clone` is enough.
 
 ## Controls
 | Key | Action |
