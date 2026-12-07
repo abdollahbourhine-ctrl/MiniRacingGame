@@ -1,4 +1,4 @@
-# Mini Racing Game — J3 · Point d'étape
+# Mini Racing Game
 
 ![Follow camera](docs/follow-cam.png)
 
@@ -6,10 +6,9 @@
 |---|---|
 | ![Top view](docs/top-view.png) | ![Free cam](docs/free-cam.png) |
 
-> **Branches** — `main`: original grey prototype (J3). `colors`: same game with a flat-colour palette (red car, asphalt, red/white kerbs, orange cones, sky, grass). Same code, same controls.
 Abdallah Bourhine · Salma Salahi · Brahim Flaiki
 
-Playable prototype on the grey scene (no textures, no lighting yet).
+Playable racing game with flat colours (no textures, no lighting yet).
 OpenGL 3.3 core, C++17, GLFW + GLM (in `external/`).
 
 ## Build & run
@@ -21,6 +20,13 @@ Command line (Windows / Linux / macOS, needs CMake >= 3.16 and a C++17 compiler;
     ./build/racing            # Windows: build\Release\racing.exe
 
 No submodules: GLFW and GLM are vendored in `external/`, so a plain `git clone` is enough.
+
+## Project layout
+    src/main.cpp   game: rendering, physics, collisions, laps, HUD
+    src/colors.h   every colour of the game (edit this file to restyle it)
+    src/gl_min.h   minimal OpenGL 3.3 loader (via GLFW)
+    external/      GLFW + GLM (vendored)
+    docs/          screenshots
 
 ## Controls
 | Key | Action |
@@ -42,5 +48,15 @@ No submodules: GLFW and GLM are vendored in `external/`, so a plain `git clone` 
 - 2D HUD drawn in the app (own bitmap font): time, lap, best lap, speed + bar.
 - All movement uses delta time.
 
-## Still to do (J4/J5)
-Lighting (Phong), textures with mipmaps, fog/shadows, final models, sources & licences.
+## Still to do
+Lighting (Phong), textures with mipmaps, fog/shadows, shaders as files in `shaders/`, an `assets/` folder, an H-key help screen.
+
+## Credits and sources
+- GLFW 3 (zlib/libpng licence) - https://www.glfw.org
+- GLM (MIT licence) - https://github.com/g-truc/glm
+- OpenGL 3.3 reference - https://docs.gl
+- TODO (team): add every tutorial / course / book actually used.
+
+## AI use (declared)
+The colour pass (`src/colors.h` and the edits in `src/main.cpp` that use it) and the first draft of the report were written with the help of Claude (Anthropic).
+They are in their own commits so they can be reviewed or removed. TODO (team): state who wrote the rest of the code.

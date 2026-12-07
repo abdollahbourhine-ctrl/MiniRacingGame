@@ -1,9 +1,10 @@
 // Mini Racing Game - J3 : point d'étape (prototype jouable)
 // Drivable car (arcade physics), follow camera, collisions (walls + obstacles),
-// lap counter, chronometer, start/finish, reset, 2D HUD. Colour pass (branch colors): flat colours, no textures or lighting yet.
+// lap counter, chronometer, start/finish, reset, 2D HUD. Colours live in colors.h. No textures or lighting yet.
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
 #include "gl_min.h"
+#include "colors.h"   // all colours of the game (J4 colour pass)
 
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
@@ -330,15 +331,7 @@ int main() {
         scene.push_back({&m, M, col, edges});
     };
 
-    // ---- palette (J4 colour pass)
-    const vec3 GRASS(0.18f, 0.42f, 0.18f), ASPH0(0.20f, 0.20f, 0.23f), ASPH1(0.25f, 0.25f, 0.28f);
-    const vec3 KERB_R(0.85f, 0.12f, 0.12f), KERB_W(0.95f, 0.95f, 0.95f);
-    const vec3 WALL0(0.72f, 0.72f, 0.75f), WALL1(0.52f, 0.54f, 0.60f);
-    const vec3 POLE(0.30f, 0.30f, 0.34f), LAMP(1.00f, 0.88f, 0.45f);
-    const vec3 CONE(1.00f, 0.45f, 0.05f), CRATE(0.60f, 0.40f, 0.20f), SIGN(0.12f, 0.40f, 0.85f);
-    const vec3 GATE(0.85f, 0.10f, 0.10f), WHITE(0.95f);
-
-    place(cube, vec3(0, -0.1f, 0), 0, vec3(160, 0.2f, 120), GRASS, false);
+    place(cube, vec3(0, -0.1f, 0), 0, vec3(160, 0.2f, 120), Colors::GRASS, false);
 
     segA.resize(NSEG); segB.resize(NSEG);
     for (int i = 0; i < NSEG; ++i) {
@@ -347,48 +340,48 @@ int main() {
         vec3 d = p1 - p0; float len = glm::length(d); vec3 t = d / len;
         vec3 mid = (p0 + p1) * 0.5f, l(-t.z, 0, t.x);
         float ry = std::atan2(-t.z, t.x);
-        place(cube, mid + vec3(0, 0.05f, 0), ry, vec3(len * 1.02f, 0.1f, ROAD_W), i % 2 ? ASPH0 : ASPH1);
+        place(cube, mid + vec3(0, 0.05f, 0), ry, vec3(len * 1.02f, 0.1f, ROAD_W), i % 2 ? Colors::ASPHALT_B : Colors::ASPHALT_A);
         for (int s = -1; s <= 1; s += 2) {
-            place(cube, mid + l * (float)s * (ROAD_W / 2 + 0.3f) + vec3(0, 0.15f, 0), ry, vec3(len * 1.02f, 0.3f, 0.6f), i % 2 ? KERB_W : KERB_R);
-            place(cube, mid + l * (float)s * 6.2f + vec3(0, 0.6f, 0), ry, vec3(len * 1.05f, 1.2f, 0.4f), (i % 4 < 2) ? WALL1 : WALL0);
+            place(cube, mid + l * (float)s * (ROAD_W / 2 + 0.3f) + vec3(0, 0.15f, 0), ry, vec3(len * 1.02f, 0.3f, 0.6f), i % 2 ? Colors::KERB_WHITE : Colors::KERB_RED);
+            place(cube, mid + l * (float)s * 6.2f + vec3(0, 0.6f, 0), ry, vec3(len * 1.05f, 1.2f, 0.4f), (i % 4 < 2) ? Colors::WALL_DARK : Colors::WALL_LIGHT);
         }
         if (i % 6 == 0) {
             float s = glm::dot(l, mid) > 0 ? 1.f : -1.f;
             vec3 base = mid + l * s * 8.f;
-            place(cyl, base + vec3(0, 3.f, 0), 0, vec3(0.25f, 6.f, 0.25f), POLE);
-            place(sph, base + vec3(0, 6.3f, 0), 0, vec3(0.9f), LAMP);
+            place(cyl, base + vec3(0, 3.f, 0), 0, vec3(0.25f, 6.f, 0.25f), Colors::POLE);
+            place(sph, base + vec3(0, 6.3f, 0), 0, vec3(0.9f), Colors::LAMP);
         }
     }
     {
         Frame f = frameAt(0);
-        place(cube, f.p + vec3(0, 0.11f, 0), f.yaw, vec3(0.8f, 0.02f, ROAD_W), WHITE);
+        place(cube, f.p + vec3(0, 0.11f, 0), f.yaw, vec3(0.8f, 0.02f, ROAD_W), Colors::START_LINE);
         for (int s = -1; s <= 1; s += 2) {
             vec3 pp = f.p + f.l * (float)s * 5.4f;
-            place(cyl, pp + vec3(0, 3.f, 0), 0, vec3(0.3f, 6.f, 0.3f), POLE);
+            place(cyl, pp + vec3(0, 3.f, 0), 0, vec3(0.3f, 6.f, 0.3f), Colors::POLE);
             obstacles.push_back(vec3(pp.x, pp.z, 0.2f));
         }
-        place(cube, f.p + vec3(0, 6.3f, 0), f.yaw, vec3(1.0f, 1.2f, 11.f), GATE);
+        place(cube, f.p + vec3(0, 6.3f, 0), f.yaw, vec3(1.0f, 1.2f, 11.f), Colors::GATE);
     }
     const float coneTh[] = {0.45f, 0.75f, 1.05f, 1.35f, 3.4f, 3.7f, 4.0f, 5.2f, 5.5f};
     for (int i = 0; i < 9; ++i) {
         Frame f = frameAt(coneTh[i]);
         vec3 pp = f.p + f.l * (i % 2 ? 2.2f : -2.2f);
-        place(cone, pp + vec3(0, 0.1f, 0), 0, vec3(0.9f, 1.2f, 0.9f), CONE);
+        place(cone, pp + vec3(0, 0.1f, 0), 0, vec3(0.9f, 1.2f, 0.9f), Colors::CONE);
         obstacles.push_back(vec3(pp.x, pp.z, 0.5f));
     }
     const float crateTh[] = {2.2f, 4.7f};
     for (int i = 0; i < 2; ++i) {
         Frame f = frameAt(crateTh[i]);
         vec3 pp = f.p + f.l * (i ? 1.8f : -1.8f);
-        place(cube, pp + vec3(0, 0.8f, 0), f.yaw, vec3(1.4f), CRATE);
+        place(cube, pp + vec3(0, 0.8f, 0), f.yaw, vec3(1.4f), Colors::CRATE);
         obstacles.push_back(vec3(pp.x, pp.z, 0.9f));
     }
     const float signTh[] = {0.3f + PI / 2, 2.6f + PI, 5.9f};
     for (float th : signTh) {
         Frame f = frameAt(th);
         vec3 c = f.p + f.l * (glm::dot(f.l, f.p) > 0 ? 1.f : -1.f) * 9.5f;
-        for (int s = -1; s <= 1; s += 2) place(cyl, c + f.t * (float)s * 1.8f + vec3(0, 1.75f, 0), 0, vec3(0.2f, 3.5f, 0.2f), POLE);
-        place(cube, c + vec3(0, 3.6f, 0), f.yaw, vec3(4.f, 1.5f, 0.2f), SIGN);
+        for (int s = -1; s <= 1; s += 2) place(cyl, c + f.t * (float)s * 1.8f + vec3(0, 1.75f, 0), 0, vec3(0.2f, 3.5f, 0.2f), Colors::POLE);
+        place(cube, c + vec3(0, 3.6f, 0), f.yaw, vec3(4.f, 1.5f, 0.2f), Colors::SIGN);
     }
 
     // ---- game state
@@ -537,7 +530,7 @@ int main() {
 
         // ---- render 3D
         glViewport(0, 0, w, h);
-        glClearColor(0.53f, 0.74f, 0.92f, 1.f);   // sky
+        glClearColor(Colors::SKY.r, Colors::SKY.g, Colors::SKY.b, 1.f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         glUseProgram(prog);
         mat4 VP = glm::perspective(glm::radians(60.f), (float)w / h, 0.1f, 400.f) * view;
@@ -548,9 +541,8 @@ int main() {
             glBindVertexArray(m.vaoT);
             glDrawElements(GL_TRIANGLES, m.nT, GL_UNSIGNED_INT, nullptr);
             if (edges) {
-                float lum = 0.299f * col.r + 0.587f * col.g + 0.114f * col.b;
-                float e = lum < 0.2f ? 0.45f : 0.04f;   // dark objects get light edges, others dark edges
-                glUniform3f(uCol, e, e, e);
+                vec3 e = Colors::outline(col);   // dark lines on bright objects, light lines on dark ones
+                glUniform3f(uCol, e.r, e.g, e.b);
                 glBindVertexArray(m.vaoL);
                 glDrawElements(GL_LINES, m.nL, GL_UNSIGNED_INT, nullptr);
             }
@@ -558,21 +550,21 @@ int main() {
         for (auto& o : scene) draw(*o.m, o.model, o.col, o.edges);
 
         glUniformMatrix4fv(uMVP, 1, GL_FALSE, glm::value_ptr(VP * glm::translate(mat4(1.f), vec3(0, 0.004f, 0))));
-        glUniform3f(uCol, 0.13f, 0.30f, 0.13f);
+        glUniform3f(uCol, Colors::GRID.r, Colors::GRID.g, Colors::GRID.b);
         glBindVertexArray(grid.vaoL);
         glDrawElements(GL_LINES, grid.nL, GL_UNSIGNED_INT, nullptr);
 
         // car: parent matrix -> chassis, cabin, 4 wheels
         mat4 carM = glm::rotate(glm::translate(mat4(1.f), vec3(carPos.x, 0.1f, carPos.y)), carYaw, vec3(0, 1, 0));
-        draw(cube, glm::scale(glm::translate(carM, vec3(0, 0.6f, 0)), vec3(3.4f, 0.6f, 1.7f)), vec3(0.80f, 0.08f, 0.08f), true);
-        draw(cube, glm::scale(glm::translate(carM, vec3(-0.2f, 1.15f, 0)), vec3(1.7f, 0.5f, 1.35f)), vec3(0.15f, 0.22f, 0.32f), true);
+        draw(cube, glm::scale(glm::translate(carM, vec3(0, 0.6f, 0)), vec3(3.4f, 0.6f, 1.7f)), Colors::CAR_BODY, true);
+        draw(cube, glm::scale(glm::translate(carM, vec3(-0.2f, 1.15f, 0)), vec3(1.7f, 0.5f, 1.35f)), Colors::CAR_CABIN, true);
         for (int fx = -1; fx <= 1; fx += 2) for (int fz = -1; fz <= 1; fz += 2) {
             mat4 W = glm::translate(carM, vec3(fx * 1.1f, 0.4f, fz * 0.95f));
             if (fx > 0) W = glm::rotate(W, steer, vec3(0, 1, 0));   // front wheels follow the steering
             W = glm::rotate(W, -wheelSpin, vec3(0, 0, 1));          // wheels roll with the speed
             W = glm::rotate(W, PI / 2, vec3(1, 0, 0));
             W = glm::scale(W, vec3(0.8f, 0.4f, 0.8f));
-            draw(cyl, W, vec3(0.08f), true);
+            draw(cyl, W, Colors::TYRE, true);
         }
 
         // ---- HUD (2D, pixel coordinates)
