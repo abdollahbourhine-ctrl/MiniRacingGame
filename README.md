@@ -21,6 +21,16 @@ Command line (Windows / Linux / macOS, needs CMake >= 3.16 and a C++17 compiler;
 
 No submodules: GLFW and GLM are vendored in `external/`, so a plain `git clone` is enough.
 
+## Versions (git tags)
+| Tag | Content |
+|---|---|
+| `J1`, `J2` | TODO (team): earlier milestones, to be added from the team's older archives |
+| `J3` | Playable prototype: drivable car, collisions, laps, HUD (grey scene) |
+| `J4-wip` | J3 + colour pass (`src/colors.h`), work in progress: lighting and textures still to do |
+| `J5` | TODO (team): final hand-in |
+
+Check out any version with `git checkout J3` (and `git checkout main` to come back).
+
 ## Project layout
     src/main.cpp   game: rendering, physics, collisions, laps, HUD
     src/colors.h   every colour of the game (edit this file to restyle it)
