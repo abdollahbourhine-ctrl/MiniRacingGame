@@ -24,10 +24,8 @@ No submodules: GLFW and GLM are vendored in `external/`, so a plain `git clone` 
 ## Versions (git tags)
 | Tag | Content |
 |---|---|
-| `J1`, `J2` | TODO (team): earlier milestones, to be added from the team's older archives |
 | `J3` | Playable prototype: drivable car, collisions, laps, HUD (grey scene) |
-| `J4-wip` | J3 + colour pass (`src/colors.h`), work in progress: lighting and textures still to do |
-| `J5` | TODO (team): final hand-in |
+| `J4` | J3 + colour pass (`src/colors.h`) <- this version |
 
 Check out any version with `git checkout J3` (and `git checkout main` to come back).
 
@@ -70,3 +68,5 @@ Lighting (Phong), textures with mipmaps, fog/shadows, shaders as files in `shade
 ## AI use (declared)
 The colour pass (`src/colors.h` and the edits in `src/main.cpp` that use it) and the first draft of the report were written with the help of Claude (Anthropic).
 They are in their own commits so they can be reviewed or removed. TODO (team): state who wrote the rest of the code.
+
+Note: J1/J2 milestones are not part of this repository.

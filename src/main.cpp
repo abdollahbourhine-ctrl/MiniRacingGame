@@ -1,4 +1,4 @@
-// Mini Racing Game - J3 : point d'étape (prototype jouable)
+// Mini Racing Game - J4 : J3 playable prototype + colour pass
 // Drivable car (arcade physics), follow camera, collisions (walls + obstacles),
 // lap counter, chronometer, start/finish, reset, 2D HUD. Colours live in colors.h. No textures or lighting yet.
 #define GLFW_INCLUDE_NONE
@@ -292,7 +292,7 @@ int main() {
 #ifdef __APPLE__
     glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
 #endif
-    GLFWwindow* win = glfwCreateWindow(1280, 720, "Mini Racing Game - J3", nullptr, nullptr);
+    GLFWwindow* win = glfwCreateWindow(1280, 720, "Mini Racing Game - J4", nullptr, nullptr);
     if (!win) { std::fprintf(stderr, "Window creation failed\n"); glfwTerminate(); return 1; }
     glfwMakeContextCurrent(win);
     glfwSwapInterval(1);
@@ -412,7 +412,7 @@ int main() {
         float dt = paused ? 0.f : rawDt;   // delta time used by the simulation
         fpsT += rawDt; ++frames;
         if (fpsT >= 0.5) {
-            char title[128]; std::snprintf(title, sizeof title, "Mini Racing Game - J3 | %.0f FPS | dt %.1f ms", frames / fpsT, rawDt * 1000);
+            char title[128]; std::snprintf(title, sizeof title, "Mini Racing Game - J4 | %.0f FPS | dt %.1f ms", frames / fpsT, rawDt * 1000);
             glfwSetWindowTitle(win, title); fpsT = 0; frames = 0;
         }
         if (wantReset) { resetRace(); wantReset = false; paused = false; }
